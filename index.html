@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="ext-resource-dependency" content="portfolio/img/cs-guide-group150.png" data-resource-id="csGuideThumb" />
+<meta name="ext-resource-dependency" content="portfolio/img/cs-human-heart.png" data-resource-id="csHeartThumb" />
+<meta name="ext-resource-dependency" content="portfolio/img/cs-conic.png" data-resource-id="csConicThumb" />
+<meta name="ext-resource-dependency" content="portfolio/img/cs-frog-anatomy.png" data-resource-id="csFrogThumb" />
+<meta name="ext-resource-dependency" content="portfolio/img/hobby-writing.png" data-resource-id="hobbyWriting" />
+<meta name="ext-resource-dependency" content="portfolio/img/hobby-ai.png" data-resource-id="hobbyAi" />
+<meta name="ext-resource-dependency" content="portfolio/img/hobby-cooking.png" data-resource-id="hobbyCooking" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lismayasari — UX Researcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="portfolio/colors_and_type.css" />
+<link rel="stylesheet" href="portfolio/portfolio.css" />
+<style>
+  /* About is now a single column (portrait removed) */
+  /* Full-screen tall section, generous top/bottom space, centered text */
+  #about { min-height: 100vh; display: flex; align-items: center; padding-block: clamp(120px, 22vh, 260px); }
+  #about .wrap { grid-template-columns: 1fr; width: 100%; }
+  #about .bio-text { max-width: 760px; margin-inline: auto; text-align: center; }
+  #about .bio-quote { border-left: none; padding-left: 0; }
+  #about .bio-meta { justify-content: center; }
+  #about .bio-lead { font-size: clamp(15px, 1.4vw, 17px); font-weight: 500; line-height: 1.5; }
+  #about .bio-chip { font-size: 10px; padding: 4px 10px; }
+  /* Writing card — "explore on Medium" link, revealed with the meta panel on hover */
+  .hobby .hobby-link {
+    display: inline-flex; align-items: center; gap: 7px; align-self: flex-start;
+    margin-top: 18px; padding: 9px 15px; border-radius: var(--radius-pill);
+    background: var(--obsidian); color: #fff; text-decoration: none;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.01em;
+    transition: transform .2s var(--ease), background .2s var(--ease);
+  }
+  .hobby .hobby-link svg { width: 14px; height: 14px; }
+  .hobby .hobby-link:hover { background: var(--accent); transform: translateY(-1px); }
+  /* About (#background) — quieter, smaller text + explore button */
+  #background .bio-lead { font-size: clamp(15px, 1.5vw, 18px); font-weight: 400; line-height: 1.62; color: var(--fg-2); }
+  #background .bio-lead strong { color: var(--fg-1); font-weight: 600; }
+  #background .bio-chip { font-size: 10px; padding: 4px 10px; }
+  .bio-explore {
+    display: inline-flex; align-items: center; gap: 8px; margin-top: 26px;
+    padding: 11px 20px; border-radius: var(--radius-pill);
+    background: var(--obsidian); color: #fff; text-decoration: none;
+    font-size: 14px; font-weight: 600; letter-spacing: 0.01em;
+    transition: transform .2s var(--ease), background .2s var(--ease);
+  }
+  .bio-explore svg { width: 16px; height: 16px; }
+  .about-sphere-media { display: flex; align-items: center; justify-content: center; perspective: 900px; }
+  .about-sphere-media img { width: 100%; max-width: 460px; height: auto; aspect-ratio: 1 / 1; object-fit: contain; display: block; mix-blend-mode: multiply; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.2,.7,.2,1); will-change: transform; }
+  .bio-explore:hover { background: var(--accent); transform: translateY(-1px); }
+  /* Selected Work — no dark overlay; show the big title only (no description) */
+  #work .case .body p { display: none; }
+
+  /* Beyond Work — fit all cards in one row, no horizontal scroll */
+  #beyond .caro { overflow-x: visible; gap: 18px; scroll-snap-type: none; }
+  #beyond .hobby { flex: 1 1 0; min-width: 0; height: clamp(300px, 26vw, 360px); }
+  #beyond .caro-nav { display: none; }
+
+  /* Scale down inner content to match smaller cards */
+  #beyond .hobby .always { left: 18px; bottom: 18px; font-size: 12px; gap: 7px; }
+  #beyond .hobby .always .hex { width: 24px; height: 26px; }
+  #beyond .hobby .always .hex svg { width: 12px; height: 12px; }
+  #beyond .hobby .meta { padding: 16px 18px; }
+  #beyond .hobby .meta .k { font-size: 10px; margin-bottom: 6px; }
+  #beyond .hobby .meta h3 { font-size: 14px; }
+  #beyond .hobby .meta p { font-size: 11.5px; line-height: 1.5; margin-top: 7px; }
+  #beyond .hobby .hobby-link { font-size: 11px; padding: 5px 11px; margin-top: 10px; gap: 5px; }
+  #beyond .hobby .hobby-link svg { width: 11px; height: 11px; }
+
+  @media (max-width: 760px) {
+    #beyond .caro { flex-wrap: wrap; }
+    #beyond .hobby { flex: 1 1 100%; height: 300px; }
+  }
+
+  /* ===== Hero — dark interactive 3D stage (Spline), full-bleed / merged ===== */
+  .hero { background: #0a0a0f; }
+  .hero-intro::after { display: none; }
+  .hero-intro { padding: 100px; }
+  .hero-intro .wrap { width: 100%; max-width: none; padding-inline: 0; }
+  /* nav stays legible over the dark hero before scroll */
+  .nav .brand { color: #f5f6f9; }
+  .nav-links a { color: rgba(238,240,245,0.82); }
+  .hero-stage {
+    position: relative; overflow: hidden;
+    display: grid; grid-template-columns: 1fr; align-items: center;
+    min-height: clamp(440px, 70vh, 620px);
+    background: transparent;
+  }
+  .hero-spotlight {
+    position: absolute; top: -30%; left: 4%;
+    width: 70%; height: 160%; z-index: 1; pointer-events: none;
+    background: radial-gradient(ellipse 52% 46% at 50% 50%, rgba(255,255,255,0.20), rgba(110,151,242,0.10) 42%, transparent 68%);
+    filter: blur(28px);
+    opacity: 1; transform: none;
+  }
+  .hero-stage-text {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 0;
+  }
+  .hero-stage .hero-title { margin: 0; max-width: 15ch; color: #f4f5f8; font-size: 50px; }
+  .hero-stage .hero-title .accent { color: var(--accent-cyan); }
+  .hero-stage .hero-sub { margin-top: 26px; max-width: 42ch; color: rgba(214,218,228,0.78); }
+  .hero-stage-3d { position: relative; z-index: 2; min-width: 0; }
+  .hero-stage-3d spline-viewer { width: 100%; height: 100%; display: block; position: relative; z-index: 1; pointer-events: none; }
+  /* blue tech light glowing on the 3D robot */
+  .hero-stage-3d::before {
+    content: ""; position: absolute; z-index: 0; left: 50%; top: 48%;
+    width: 86%; height: 86%; transform: translate(-50%, -50%);
+    background: radial-gradient(circle at 50% 50%, rgba(47,98,230,0.6) 0%, rgba(110,151,242,0.32) 34%, rgba(110,151,242,0) 66%);
+    filter: blur(34px); pointer-events: none;
+    opacity: 0.85; transform: translate(-50%, -50%) scale(1);
+  }
+  /* Beyond Work cards — dark moody gradients matching case study aesthetic */
+  #beyond .hobby .pic { background: #0a0a0f; }
+  #beyond .hobby .pic .slot { opacity: 0; pointer-events: none; }
+  /* Writing — warm amber ink glow */
+  #beyond .caro .hobby:nth-child(1) .pic {
+    background:
+      radial-gradient(ellipse 60% 55% at 62% 38%, rgba(255,190,60,0.38) 0%, rgba(180,100,20,0.18) 45%, transparent 72%),
+      radial-gradient(ellipse 40% 40% at 30% 70%, rgba(200,80,30,0.18) 0%, transparent 60%),
+      #0a0a0f;
+  }
+  /* AI Tools — electric blue/cyan */
+  #beyond .caro .hobby:nth-child(2) .pic {
+    background:
+      radial-gradient(ellipse 62% 55% at 52% 42%, rgba(47,98,230,0.52) 0%, rgba(0,194,224,0.22) 48%, transparent 72%),
+      radial-gradient(ellipse 35% 35% at 75% 68%, rgba(110,151,242,0.2) 0%, transparent 60%),
+      #0a0a0f;
+  }
+  /* Cooking — warm fire orange/red */
+  #beyond .caro .hobby:nth-child(3) .pic {
+    background:
+      radial-gradient(ellipse 58% 52% at 48% 44%, rgba(255,110,30,0.42) 0%, rgba(200,50,20,0.22) 46%, transparent 70%),
+      radial-gradient(ellipse 38% 38% at 28% 72%, rgba(255,180,40,0.18) 0%, transparent 60%),
+      #0a0a0f;
+  }
+  .case:hover { box-shadow: var(--shadow-sm); }
+  /* Hide the arrow icon on cards */
+  .case .go { display: none !important; }
+  /* Let clicks pass through image-slots so the whole card <a> is clickable */
+  .case .ph .case-slot { pointer-events: none; }
+
+  /* Tags below paragraphs — small, thin, subtle */
+  .bio-chip {
+    font-size: 10px; font-weight: 400; letter-spacing: 0.06em;
+    color: var(--fg-3);
+    background: transparent;
+    border: 1px solid var(--neutral-300);
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+    box-shadow: none;
+    border-radius: var(--radius-pill);
+    padding: 4px 10px;
+  }
+  /* tighter gap between chips */
+  .bio-meta { gap: 8px; margin-top: 20px; }
+  html { scroll-behavior: auto !important; }
+  /* full-page cursor trail canvas */
+  .hero-trail { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 9999; pointer-events: none; }
+  /* mask the Spline watermark badge */
+  .hero-stage-3d::after {
+    content: ""; position: absolute; right: 6px; bottom: 6px; z-index: 3;
+    width: 142px; height: 40px; border-radius: 10px; background: #0a0a0f; pointer-events: none;
+  }
+  @media (max-width: 860px) {
+    .hero-intro { padding: 28px; }
+    .hero-stage { grid-template-columns: 1fr; column-gap: 0; row-gap: 24px; }
+    .hero-stage-3d { min-height: 300px; order: -1; }
+    .hero-stage .hero-title { max-width: 100%; }
+  }
+
+  /* ============================================================
+     DARK MODE + GLASS — full page override
+     ============================================================ */
+
+  /* 1 · Remap all CSS color tokens to dark values */
+  :root {
+    --fg-1:          #edeef2;
+    --fg-2:          #9a9aaa;
+    --fg-3:          #64647a;
+    --bg:            #0a0a0f;
+    --surface:       rgba(255,255,255,0.04);
+    --surface-muted: rgba(255,255,255,0.025);
+    --border:        rgba(255,255,255,0.09);
+    --border-strong: rgba(255,255,255,0.15);
+    --neutral-100:   rgba(255,255,255,0.06);
+    --neutral-200:   rgba(255,255,255,0.09);
+    --glass-bg:      linear-gradient(135deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.04) 100%);
+    --glass-border:  1px solid rgba(255,255,255,0.14);
+    --glass-blur:    saturate(160%) blur(14px);
+    --glass-shadow:  0 8px 32px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.10);
+    --shadow-sm:     0 1px 3px rgba(0,0,0,0.35), 0 1px 2px rgba(0,0,0,0.25);
+    --shadow-lg:     0 24px 48px -12px rgba(0,0,0,0.6);
+  }
+
+  /* 2 · Body — solid black matching card color, no global gradient */
+  body {
+    background: #0a0a0f !important;
+    color: var(--fg-1);
+  }
+
+  /* Localized gradients only behind text sections (not on card/image areas) */
+
+  /* Hero text column */
+  .hero-stage-text {
+    background:
+      radial-gradient(ellipse 90% 80% at 30% 50%, rgba(0,194,224,0.10) 0%, transparent 65%),
+      radial-gradient(ellipse 60% 60% at 70% 20%, rgba(47,98,230,0.10) 0%, transparent 60%),
+      transparent;
+  }
+
+  /* About section — behind bio text only */
+  #background .bio-text {
+    background:
+      radial-gradient(ellipse 100% 80% at 20% 50%, rgba(47,98,230,0.10) 0%, transparent 65%),
+      transparent;
+    border-radius: var(--radius-xl);
+    padding: 24px;
+  }
+
+  /* Quote / BIO 1 section */
+  #about {
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 50%, rgba(0,194,224,0.07) 0%, transparent 70%) !important;
+  }
+
+  /* CTA section — gradient centered on text, not clipped */
+  .cta { overflow: visible !important; }
+  .cta::before {
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 70vmin !important; height: 70vmin !important;
+    background: radial-gradient(ellipse at center, rgba(47,98,230,0.22), rgba(0,194,224,0.10) 42%, transparent 68%) !important;
+    opacity: 1 !important;
+  }
+
+  /* 3 · Nav — dark glass */
+  .nav {
+    background: rgba(13,14,19,0.70) !important;
+    border-bottom: 1px solid rgba(255,255,255,0.07) !important;
+    backdrop-filter: saturate(160%) blur(18px) !important;
+    -webkit-backdrop-filter: saturate(160%) blur(18px) !important;
+    box-shadow: none !important;
+  }
+  .nav.scrolled {
+    background: rgba(13,14,19,0.88) !important;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.06) !important;
+  }
+  .nav .brand { color: var(--fg-1) !important; }
+  .nav-links a { color: rgba(200,202,215,0.72) !important; }
+  .nav-links a:hover { color: #fff !important; }
+
+  /* Nav CTA — blue glass */
+  .nav .nav-cta {
+    background: rgba(47,98,230,0.28) !important;
+    border: 1px solid rgba(110,151,242,0.38) !important;
+    color: #c8d6f8 !important;
+    box-shadow: none !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+  }
+  .nav .nav-cta:hover {
+    background: rgba(47,98,230,0.46) !important;
+    color: #fff !important;
+  }
+
+  /* 4 · Sections — transparent so body gradient shows */
+  .hobbies { background: transparent !important; }
+  .cta     { background: transparent !important; }
+  .footer  { background: rgba(255,255,255,0.02) !important; border-top-color: rgba(255,255,255,0.07) !important; }
+  .footer .brand, .footer .links a, .footer small { color: var(--fg-3) !important; }
+  .footer .links a:hover { color: var(--accent-cyan) !important; }
+  .cases   { background: transparent !important; }
+
+  /* 5 · Hobby card meta panel — dark glass instead of white */
+  .hobby .meta {
+    background: rgba(13,14,19,0.82) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border-top: 1px solid rgba(255,255,255,0.08) !important;
+  }
+  .hobby .meta h3 { color: var(--fg-1) !important; }
+  .hobby .meta p  { color: var(--fg-2) !important; }
+  .hobby .meta .k { color: var(--fg-3) !important; }
+
+  /* 6 · GLASS BUTTONS — all variants */
+  .btn {
+    backdrop-filter: saturate(140%) blur(14px) !important;
+    -webkit-backdrop-filter: saturate(140%) blur(14px) !important;
+  }
+  .btn-primary {
+    background: rgba(47,98,230,0.40) !important;
+    border: 1px solid rgba(110,151,242,0.50) !important;
+    color: #fff !important;
+    box-shadow: 0 4px 24px rgba(47,98,230,0.32), inset 0 1px 0 rgba(255,255,255,0.18) !important;
+  }
+  .btn-primary:hover {
+    background: rgba(47,98,230,0.58) !important;
+    box-shadow: 0 10px 36px rgba(47,98,230,0.50), inset 0 1px 0 rgba(255,255,255,0.22) !important;
+    transform: translateY(-2px) !important;
+  }
+  .btn-ghost {
+    background: rgba(255,255,255,0.07) !important;
+    border: 1px solid rgba(255,255,255,0.15) !important;
+    color: var(--fg-1) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.09) !important;
+  }
+  .btn-ghost:hover {
+    background: rgba(255,255,255,0.12) !important;
+    border-color: rgba(255,255,255,0.24) !important;
+    transform: translateY(-2px) !important;
+  }
+
+  /* 7 · Bio explore button — glass */
+  .bio-explore {
+    background: rgba(255,255,255,0.07) !important;
+    border: 1px solid rgba(255,255,255,0.15) !important;
+    color: var(--fg-1) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08) !important;
+  }
+  .bio-explore:hover {
+    background: rgba(47,98,230,0.30) !important;
+    border-color: rgba(110,151,242,0.45) !important;
+    transform: translateY(-1px) !important;
+  }
+
+  /* 8 · Hobby link button — glass */
+  .hobby .hobby-link {
+    background: rgba(255,255,255,0.10) !important;
+    border-color: rgba(255,255,255,0.20) !important;
+    color: var(--fg-1) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+  }
+  .hobby .hobby-link:hover {
+    background: rgba(47,98,230,0.36) !important;
+    border-color: rgba(110,151,242,0.45) !important;
+  }
+
+  /* 9 · CTA section text */
+  .cta h2 { color: var(--fg-1) !important; }
+  .cta h2 .accent { color: var(--accent-cyan) !important; }
+  .cta .desc { color: var(--fg-2) !important; }
+  .cta .eyebrow { color: var(--fg-3) !important; }
+
+  /* 10 · Hobbies heading */
+  .hobbies-head h2 { color: var(--fg-1) !important; }
+  .hobbies-head p  { color: var(--fg-2) !important; }
+
+  /* 11 · About sphere — no multiply on dark bg */
+  .about-sphere-media img { mix-blend-mode: normal !important; opacity: 0.92; }
+
+  /* 12 · Bio quote line */
+  .bio-quote { border-left-color: rgba(110,151,242,0.5) !important; }
+
+  /* 13 · Cases heading */
+  .cases-head h2 { color: var(--fg-1) !important; }
+  .cases-head p  { color: var(--fg-2) !important; }
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<nav class="nav">
+  <a href="#top" class="brand">
+    <span class="mark"><span>L</span></span>
+    Lismayasari
+  </a>
+  <div class="nav-links">
+    <a href="#work">Work</a>
+    <a href="#background">About</a>
+    <a href="#beyond">Beyond</a>
+    <a href="#contact" class="nav-cta">Let's talk</a>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="hero-intro">
+    <div class="wrap">
+      <div class="hero-stage">
+        <div class="hero-spotlight"></div>
+        <div class="hero-stage-text">
+          <h1 class="hero-title">Designing systems that help people <span class="accent">learn, decide,</span> and perform better</h1>
+          <p class="hero-sub">Hi, I'm Lisma. Currently, I'm a User Experience Researcher at Assemblr — an immersive technology company building SaaS across B2B and B2C.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= BIO 2 (About) ================= -->
+<section class="section bio reverse" id="background">
+  <div class="wrap">
+    <div class="bio-text">
+      <span class="eyebrow">About</span>
+      <p class="bio-lead">With a background in <strong>Educational Technology</strong> and five years across Augmented Reality, Product Management, and User Experience Research, I design solutions that connect <span class="q">how people behave with how products perform and businesses grow.</span></p>
+      <div class="bio-meta">
+        <span class="bio-chip">EdTech</span>
+        <span class="bio-chip">5+ Years</span>
+        <span class="bio-chip">AR / XR</span>
+        <span class="bio-chip">Product Management</span>
+      </div>
+      <a class="bio-explore" href="About - Lismayasari.html">
+        Explore more
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="bio-media wide about-sphere-media">
+      <img src="portfolio/img/about-sphere.jpg" alt="3D neon bubble sphere" />
+    </div>
+  </div>
+</section>
+
+<!-- ================= CASE STUDIES ================= -->
+<section class="section cases" id="work">
+  <div class="wrap">
+    <div class="cases-head">
+      <div>
+        <span class="eyebrow">Selected Work</span>
+        <h2>Stories of How People <span class="accent">Learn, Decide &amp; Perform Better</span></h2>
+      </div>
+      <p>Immersive systems researched, designed, and validated with the people who use them on the floor.</p>
+    </div>
+
+    <div class="cases-grid">
+      <a class="case" href="Spatial AR Inspection Ecosystem.html" data-delay="0">
+        <span class="tag">Enterprise Concept</span>
+        <div class="ph"><img src="portfolio/img/cs-spatial-blueprint.png" alt="Spatial AR Inspection Ecosystem" /></div>
+        <div class="scrim"></div>
+        <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></div>
+        <div class="body">
+          <span class="k"><span class="dot"></span>AR &middot; Aerospace &middot; ADDIE</span>
+          <h3>Spatial AR Inspection Ecosystem</h3>
+          <p>Enterprise AR guiding cable routing and FOD inspection.</p>
+          <span class="case-cta">Read case study<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </div>
+      </a>
+
+      <a class="case" href="AR Comprehensive Guide.html" data-delay="120">
+        <span class="tag">Product · Adoption</span>
+        <div class="ph"><image-slot id="cs-guide-thumb" class="case-slot" shape="rect" fit="cover" placeholder="Drop the guide thumbnail"></image-slot></div>
+        <div class="scrim"></div>
+        <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></div>
+        <div class="body">
+          <span class="k"><span class="dot"></span>Research &middot; Content Strategy</span>
+          <h3>AR/3D Comprehensive Guide</h3>
+          <p>Helping educators see what they can build — and how.</p>
+          <span class="case-cta">Read case study<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </div>
+      </a>
+
+      <a class="case" href="Human Heart AR Learning Experience.html" data-delay="210">
+        <span class="tag">Production</span>
+        <div class="ph"><image-slot id="cs-heart-thumb" class="case-slot" shape="rect" fit="cover" placeholder="Drop the heart AR thumbnail"></image-slot></div>
+        <div class="scrim"></div>
+        <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></div>
+        <div class="body">
+          <span class="k"><span class="dot"></span>Research &middot; EdTech</span>
+          <h3>Human Heart AR Learning Experience</h3>
+          <p>AR anatomy that turns memorising into life-sized exploration.</p>
+          <span class="case-cta">Read case study<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </div>
+      </a>
+
+      <a class="case" href="Conic Sections AR Learning Experience.html" data-delay="240">
+        <span class="tag">Production</span>
+        <div class="ph"><image-slot id="cs-conic-thumb" class="case-slot" shape="rect" fit="cover" placeholder="Drop the conic AR thumbnail"></image-slot></div>
+        <div class="scrim"></div>
+        <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></div>
+        <div class="body">
+          <span class="k"><span class="dot"></span>Research &middot; EdTech</span>
+          <h3>Conic Sections AR Learning Experience</h3>
+          <p>A 3D cone students slice to reveal curves.</p>
+          <span class="case-cta">Read case study<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </div>
+      </a>
+
+      <a class="case" href="Frog Anatomy AR Learning Experience.html" data-delay="300">
+        <span class="tag">Production</span>
+        <div class="ph"><image-slot id="cs-frog-thumb" class="case-slot" shape="rect" fit="cover" placeholder="Drop the frog AR thumbnail"></image-slot></div>
+        <div class="scrim"></div>
+        <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></div>
+        <div class="body">
+          <span class="k"><span class="dot"></span>Research &middot; EdTech</span>
+          <h3>Frog Anatomy AR Learning Experience</h3>
+          <p>A realistic 3D frog explored organ by organ.</p>
+          <span class="case-cta">Read case study<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BIO 1 ================= -->
+<section class="section bio" id="about">
+  <div class="wrap">
+    <div class="bio-text">
+      <p class="bio-lead">Working across AR content design, product, and UX research taught me that:</p>
+      <blockquote class="bio-quote">technology creates value when it helps people understand better, make better decisions, and take meaningful action.</blockquote>
+      <div class="bio-meta">
+        <span class="bio-chip">UX Research</span>
+        <span class="bio-chip">AR Content Design</span>
+        <span class="bio-chip">Product</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOBBIES ================= -->
+<section class="section hobbies" id="beyond">
+  <div class="wrap">
+    <div class="hobbies-head">
+      <div class="left">
+        <span class="eyebrow">Beyond Work</span>
+        <h2>Curiosity, off the clock</h2>
+        <p>Outside of work I enjoy writing, exploring AI tools, and cooking — habits that keep me curious and creative when I'm exploring problems or sharpening my problem-solving skills.</p>
+      </div>
+      <div class="caro-nav">
+        <button id="caroPrev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button id="caroNext" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+      </div>
+    </div>
+
+    <div class="caro" id="caro">
+      <div class="hobby">
+        <div class="pic"><image-slot id="hobby-writing" class="slot" shape="rect" fit="cover" placeholder="Writing"></image-slot></div>
+        <div class="always"><span class="hex"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>Writing</div>
+        <div class="meta">
+          <span class="k">Reflect</span>
+          <h3>Writing</h3>
+          <p>Putting thoughts into words to think more clearly — and to share what I learn along the way.</p>
+          <a class="hobby-link" href="https://medium.com/@lismayaanisa/over-100-000-indonesian-teachers-are-using-augmented-reality-technology-as-a-learning-tool-25749468cb63" target="_blank" rel="noopener">
+            Explore more on Medium
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="hobby">
+        <div class="pic"><image-slot id="hobby-ai" class="slot" shape="rect" fit="cover" placeholder="AI tools"></image-slot></div>
+        <div class="always"><span class="hex"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg></span>AI Tools</div>
+        <div class="meta">
+          <span class="k">Tinker</span>
+          <h3>Exploring AI Tools</h3>
+          <p>Testing new AI tools to stay close to where technology and human behaviour are heading next.</p>
+        </div>
+      </div>
+
+      <div class="hobby">
+        <div class="pic"><image-slot id="hobby-cooking" class="slot" shape="rect" fit="cover" placeholder="Cooking"></image-slot></div>
+        <div class="always"><span class="hex"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v7M12 2v7M16 2v7M6 9h12a0 0 0 0 1 0 0v2a6 6 0 0 1-12 0V9Z"/><path d="M12 17v5"/></svg></span>Cooking</div>
+        <div class="meta">
+          <span class="k">Create</span>
+          <h3>Cooking</h3>
+          <p>Following — and happily breaking — recipes. A hands-on way to stay playful and experimental.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="section cta" id="contact">
+  <div class="wrap">
+    <span class="eyebrow">Let's Talk</span>
+    <h2>Have an idea in mind?<br /><span class="accent">Let's build something meaningful.</span></h2>
+    <p class="desc">Whether you're exploring immersive learning, user research, product innovation, or operational transformation — I'd be happy to connect.</p>
+    <div class="cta-btns">
+      <a class="btn btn-primary" href="mailto:lismayaanisa@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        Email
+      </a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/lismaya07" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.3 8.65 21 11 21 14.3V21h-4v-5.9c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1V21H9z"/></svg>
+        LinkedIn
+      </a>
+      <a class="btn btn-ghost" href="https://wa.me/6282261194175" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.3 14c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.5-2.6-1.2-4.3-3.9-4.4-4-.1-.2-1-1.4-1-2.6 0-1.2.6-1.8.9-2 .2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.3 0 .5l-.4.5c-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.2.1.4.1.5-.1l.7-.8c.2-.2.3-.2.5-.1l1.8.9c.3.1.4.2.5.3.1.3.1.6-.1 1.4Z"/></svg>
+        WhatsApp
+      </a>
+      <a class="btn btn-ghost" href="https://docs.google.com/document/d/1RXlJJFXCgE64bvsvn1mO_l7BK3YPMFrE/edit?usp=sharing&ouid=101893330672821208911&rtpof=true&sd=true" target="_blank" rel="noopener" id="resumeLink">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
+        Resume
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="links">
+    <a href="#work">Work</a>
+    <a href="#background">About</a>
+    <a href="#beyond">Beyond</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <small>&copy; <span id="year">2026</span> Lismayasari</small>
+</footer>
+
+<canvas class="hero-trail" id="heroTrail"></canvas>
+
+<script src="portfolio/image-slot.js"></script>
+<script type="module" src="https://unpkg.com/@splinetool/viewer/build/spline-viewer.js"></script>
+<script>
+/* Full-page cursor line-follower trail */
+(function () {
+  var canvas = document.getElementById('heroTrail');
+  if (!canvas) return;
+  var ctx = canvas.getContext('2d');
+  var dpr = Math.max(1, window.devicePixelRatio || 1);
+  var W = 0, H = 0;
+
+  function resize() {
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width  = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  var pts = [];
+  var MAX_AGE = 600;
+
+  window.addEventListener('pointermove', function (e) {
+    pts.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+    if (pts.length > 80) pts.shift();
+  });
+
+  function frame() {
+    var now = performance.now();
+    while (pts.length && now - pts[0].t > MAX_AGE) pts.shift();
+    ctx.clearRect(0, 0, W, H);
+
+    if (pts.length > 1) {
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      for (var i = 1; i < pts.length; i++) {
+        var p0 = pts[i - 1], p1 = pts[i];
+        var age = (now - p1.t) / MAX_AGE;
+        var a = Math.max(0, 1 - age);
+        ctx.strokeStyle = 'rgba(110,151,242,' + (a * 0.75).toFixed(3) + ')';
+        ctx.lineWidth = 0.5 + a * 2.2;
+        ctx.shadowColor = 'rgba(110,151,242,0.7)';
+        ctx.shadowBlur = 8 * a;
+        ctx.beginPath();
+        ctx.moveTo(p0.x, p0.y);
+        ctx.lineTo(p1.x, p1.y);
+        ctx.stroke();
+      }
+      var head = pts[pts.length - 1];
+      ctx.shadowBlur = 12;
+      ctx.fillStyle = 'rgba(200,220,255,0.90)';
+      ctx.beginPath();
+      ctx.arc(head.x, head.y, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* About sphere — follows the cursor with a 3D tilt while hovered */
+(function () {
+  var media = document.querySelector('.about-sphere-media');
+  if (!media) return;
+  var img = media.querySelector('img');
+  if (!img) return;
+
+  var MAX_TILT = 18;   // deg
+  var MAX_SHIFT = 14;  // px
+  var raf = null, tx = 0, ty = 0, sx = 0, sy = 0;
+
+  function apply() {
+    raf = null;
+    img.style.transform =
+      'translate(' + sx.toFixed(2) + 'px,' + sy.toFixed(2) + 'px) ' +
+      'rotateY(' + tx.toFixed(2) + 'deg) rotateX(' + ty.toFixed(2) + 'deg)';
+  }
+  function schedule() { if (!raf) raf = requestAnimationFrame(apply); }
+
+  media.addEventListener('pointermove', function (e) {
+    var r = media.getBoundingClientRect();
+    var nx = (e.clientX - r.left) / r.width - 0.5;   // -0.5 .. 0.5
+    var ny = (e.clientY - r.top) / r.height - 0.5;
+    tx = nx * 2 * MAX_TILT;          // rotateY follows horizontal
+    ty = -ny * 2 * MAX_TILT;         // rotateX follows vertical
+    sx = nx * 2 * MAX_SHIFT;         // slight drift toward cursor
+    sy = ny * 2 * MAX_SHIFT;
+    schedule();
+  });
+  media.addEventListener('pointerleave', function () {
+    tx = ty = sx = sy = 0;
+    schedule();
+  });
+})();
+</script>
+<script src="portfolio/portfolio.js"></script>
+<script>
+(function(){var r=window.__resources||{};
+  var _e = document.getElementById('cs-guide-thumb'); if(_e) _e.setAttribute('src', r.csGuideThumb || 'portfolio/img/cs-guide-group150.png');
+  var _e = document.getElementById('cs-heart-thumb'); if(_e) _e.setAttribute('src', r.csHeartThumb || 'portfolio/img/cs-human-heart.png');
+  var _e = document.getElementById('cs-conic-thumb'); if(_e) _e.setAttribute('src', r.csConicThumb || 'portfolio/img/cs-conic.png');
+  var _e = document.getElementById('cs-frog-thumb'); if(_e) _e.setAttribute('src', r.csFrogThumb || 'portfolio/img/cs-frog-anatomy.png');
+  var _e = document.getElementById('hobby-writing'); if(_e) _e.setAttribute('src', r.hobbyWriting || 'portfolio/img/hobby-writing.png');
+  var _e = document.getElementById('hobby-ai'); if(_e) _e.setAttribute('src', r.hobbyAi || 'portfolio/img/hobby-ai.png');
+  var _e = document.getElementById('hobby-cooking'); if(_e) _e.setAttribute('src', r.hobbyCooking || 'portfolio/img/hobby-cooking.png');
+})();
+</script>
+<template id="__bundler_thumbnail" data-bg-color="#0a0a0f">
+<svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg"><rect width="1200" height="800" fill="#0a0a0f"/><polygon points="600,130 640,154 640,202 600,226 560,202 560,154" fill="#2f62e6"/><text x="600" y="216" text-anchor="middle" font-size="30" fill="white" font-weight="800" font-family="sans-serif">L</text><rect x="280" y="310" width="220" height="140" rx="12" fill="#13141a" stroke="#2a2d4a" stroke-width="1.5"/><rect x="520" y="310" width="160" height="65" rx="12" fill="#13141a" stroke="#2a2d4a" stroke-width="1.5"/><rect x="520" y="385" width="160" height="65" rx="12" fill="#13141a" stroke="#2a2d4a" stroke-width="1.5"/><rect x="700" y="310" width="220" height="140" rx="12" fill="#13141a" stroke="#2a2d4a" stroke-width="1.5"/></svg>
+</template>
+</body>
+</html>

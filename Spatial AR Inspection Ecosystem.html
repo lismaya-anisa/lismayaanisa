@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Spatial AR Inspection Ecosystem — Airbus A350 · Lismayasari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="portfolio/colors_and_type.css" />
+<link rel="stylesheet" href="portfolio/portfolio.css" />
+<link rel="stylesheet" href="portfolio/case-detail.css" />
+<style>
+  /* text-only solution layers */
+  .solution-text { gap: clamp(20px, 3vw, 30px) !important; }
+  .solution-text .sol-item {
+    border-top: 1px solid var(--border); padding-top: 22px;
+  }
+  .solution-text .sol-item:first-child { border-top: none; padding-top: 0; }
+  .solution-text .sol-cap { margin-bottom: 10px; }
+  .sol-desc { margin: 0; max-width: 64ch; color: var(--fg-2); font-size: 16px; line-height: 1.72; }
+</style>
+</head>
+<body class="cd-body-wrap">
+
+<!-- ================= NAV ================= -->
+<nav class="cd-nav">
+  <a href="index.html#top" class="brand">
+    <span class="mark"><span>L</span></span>
+    <span>Lismayasari</span>
+  </a>
+  <a href="index.html#work" class="cd-back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+    Back to work
+  </a>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="cd-hero" data-screen-label="Case · Hero">
+  <span class="eyebrow">Case Study — Flagship</span>
+  <h1>Spatial AR Inspection Ecosystem for the Airbus A350</h1>
+  <p class="cd-lead">An enterprise-grade Augmented Reality spatial-computing ecosystem built on industrial smart glasses — minimising operator cognitive overload, eliminating hidden assembly defects, and optimising high-density parallel workflows on the A350 final assembly line at Toulouse Hangars 30/20.</p>
+
+  <div class="cd-facts">
+    <div class="cd-fact"><div class="k">Framework</div><div class="v">Industrial ADDIE</div></div>
+    <div class="cd-fact"><div class="k">Hardware</div><div class="v">Magic Leap 2 · HoloLens 2 IE</div></div>
+    <div class="cd-fact"><div class="k">Site</div><div class="v">Toulouse · Hangars 30/20</div></div>
+    <div class="cd-fact"><div class="k">Focus</div><div class="v">Cable routing · FOD audit</div></div>
+  </div>
+</header>
+
+<div class="cd-banner">
+  <div class="frame">
+    <div class="cmp" id="cmp" role="slider" aria-label="Before and after AR overlay comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+      <!-- Before (bottom layer): thinking / sketch -->
+      <img class="cmp-before" src="portfolio/img/cmp-blueprint.png" alt="Live Spatial Blueprint — AR cable-routing view" draggable="false" />
+      <!-- After (top layer, clipped): final UI implementation -->
+      <div class="cmp-after" id="cmpAfter">
+        <img src="portfolio/img/cmp-ui.png" alt="Final UI design implementation" draggable="false" />
+      </div>
+      <div class="cmp-handle" id="cmpHandle" tabindex="0" aria-hidden="false">
+        <div class="cmp-knob">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5"/><path d="M15 7l5 5-5 5"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="cd-body">
+
+  <!-- ===================== PHASE A — ANALYSIS ===================== -->
+  <section class="phase" data-screen-label="Phase · Analysis">
+    <div class="phase-head">
+      <span class="phase-letter">A</span>
+      <div class="phase-meta">
+        <span class="ph-k">01 — Analysis</span>
+        <h2 class="ph-name">Performance, constraints &amp; system thinking</h2>
+        <p class="ph-tag">Diagnosing the problem space before a single overlay is drawn.</p>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3 class="sub-title"><span class="ix">A.</span> Problem diagnostics &amp; mental models</h3>
+      <div class="sub-card">
+        <details class="disc">
+          <summary><span class="disc-key">The Parallel Workflow Paradox</span><span class="disc-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+          <div class="disc-body"><p>Running fuselage marriage and cabin outfitting at the same time cuts manufacturing time by roughly a third — but it creates extreme spatial density. Structural drilling produces macro-vibrations and micro-debris that directly threaten the active, highly sensitive electrical installations sitting right beside them.</p></div>
+        </details>
+        <details class="disc">
+          <summary><span class="disc-key">Cognitive overload roots</span><span class="disc-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+          <div class="disc-body"><p>Operators become spatially disoriented translating complex 2D blueprint data — from tablets or paper manuals — onto a 3D curved carbon-composite fuselage, all under loud, high-stress hangar conditions.</p></div>
+        </details>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3 class="sub-title"><span class="ix">B.</span> Organised constraints &amp; current conditions</h3>
+      <div class="sub-card">
+        <details class="disc">
+          <summary><span class="disc-key">Hangar &amp; fuselage environment</span><span class="disc-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+          <div class="disc-body"><p>Interior spaces like the avionics bay and cargo holds are cramped, lit only artificially, and dominated by highly reflective titanium and aluminium ribs. Those shiny surfaces trigger “spatial drift” — standard virtual AR coordinates detach, shake, or lose tracking alignment.</p></div>
+        </details>
+        <details class="disc">
+          <summary><span class="disc-key">Part-customisation chaos</span><span class="disc-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+          <div class="disc-body"><p>50 airlines order 50 distinct cabin configurations, generating millions of potential wiring combinations and component permutations that technicians must understand and execute instantly on the floor.</p></div>
+        </details>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3 class="sub-title"><span class="ix">C.</span> Aircraft design principles applied</h3>
+      <div class="sub-card">
+        <details class="disc">
+          <summary><span class="disc-key">Absolute safety redundancy</span><span class="disc-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+          <div class="disc-body"><p>Every engine-control cable needs an isolated backup route. The AR system verifies and audits the minimum spatial air-gap clearance between dual-system redundant lines to eliminate single points of failure.</p></div>
+        </details>
+        <details class="disc">
+          <summary><span class="disc-key">Zero-debris policy (FOD)</span><span class="disc-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+          <div class="disc-body"><p>Microscopic metallic swarf or loose screws trapped beneath permanently sealed cargo insulation panels can chafe wire insulation over time through flight turbulence — leading to catastrophic short circuits.</p></div>
+        </details>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3 class="sub-title"><span class="ix">D.</span> How might we…</h3>
+      <div class="hmw">
+        <div class="hmw-item"><span class="lead">How might we</span> transform an invisible, overwhelming 180&nbsp;km cable bundle into an intuitive, self-routing spatial path for a technician inside a tight fuselage bay?</div>
+        <div class="hmw-item"><span class="lead">How might we</span> seamlessly audit, isolate, and record the cleanliness of cargo frames — free of microscopic metal debris — before panels are locked down permanently?</div>
+      </div>
+    </div>
+
+    <!-- ===================== SOLUTION — THREE AR WORKSPACES ===================== -->
+    <div class="sub" data-screen-label="Phase · The Solution">
+      <h3 class="sub-title"><span class="ix">★</span> The Solution — three connected AR workspaces</h3>
+      <p class="sub-note">From spatial routing to live digital twin — the system technicians actually use on the floor.</p>
+      <div class="solution solution-text">
+        <figure class="sol-item">
+          <figcaption class="sol-cap">
+            <span class="sol-n">01</span>
+            <span class="sol-name">Spatial Blueprint</span>
+            <span class="sol-tag">Plan · Route · Visualize</span>
+          </figcaption>
+          <p class="sol-desc">A live AR overlay projects the exact cable-routing path directly onto the airframe, anchoring each wire run to its correct frame hole. Technicians follow neon spatial guides instead of paper drawings, removing guesswork from complex routing.</p>
+        </figure>
+
+        <figure class="sol-item">
+          <figcaption class="sol-cap">
+            <span class="sol-n">02</span>
+            <span class="sol-name">Object-Gate System</span>
+            <span class="sol-tag">Detect · Verify · Assure</span>
+          </figcaption>
+          <p class="sol-desc">On-device AI scans the work area in real time to flag foreign object debris and assembly defects the moment they appear. Operators get instant clearance verification without waiting for a physical quality inspector to release the bay.</p>
+        </figure>
+
+        <figure class="sol-item">
+          <figcaption class="sol-cap">
+            <span class="sol-n">03</span>
+            <span class="sol-name">Digital Twin</span>
+            <span class="sol-tag">Capture · Learn · Improve</span>
+          </figcaption>
+          <p class="sol-desc">Every verified step feeds an always-current 3D representation of the airframe, giving station leaders live visibility into assembly milestones. The twin surfaces bottlenecks early and turns each build into data that improves the next.</p>
+        </figure>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3 class="sub-title"><span class="ix">E.</span> User &amp; role mapping</h3>
+      <div class="sub-card">
+        <details class="disc">
+          <summary><span class="disc-key">Junior Electrical Technician<span class="who">Florian — career switcher</span></span><span class="disc-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+          <div class="disc-body"><p>Excellent manual dexterity but limited innate spatial-mapping skill. Needs continuous spatial guidance to avoid routing wires through the wrong frame holes.</p></div>
+        </details>
+        <details class="disc">
+          <summary><span class="disc-key">Senior Mechanical Technician<span class="who">Cedric — cargo specialist</span></span><span class="disc-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+          <div class="disc-body"><p>Highly autonomous and fast-paced. Needs instant, friction-free clearance verification (FOD inspection) without waiting for a physical quality inspector to clear the bay.</p></div>
+        </details>
+        <details class="disc">
+          <summary><span class="disc-key">Hangar Station Leader<span class="who">Claire Clovis</span></span><span class="disc-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+          <div class="disc-body"><p>Needs high-level, real-time visibility into physical assembly milestones and early detection of bottlenecked, slowed-down areas inside the fuselage.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <div class="cd-figure"><div class="frame"><img src="portfolio/img/hero-cables.png" alt="Neon routing anchors projected onto the cable run" /></div></div>
+
+  <!-- ===================== PHASE D — DESIGN & DEVELOPMENT ===================== -->
+  <section class="phase" data-screen-label="Phase · Design &amp; Development">
+    <div class="phase-head">
+      <span class="phase-letter">D</span>
+      <div class="phase-meta">
+        <span class="ph-k">02 — Design &amp; Development</span>
+        <h2 class="ph-name">Structured steps &amp; content guardrails</h2>
+        <p class="ph-tag">Deciding what to render — and, critically, what not to.</p>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3 class="sub-title"><span class="ix">A.</span> AR content scope &amp; minimalist UI</h3>
+      <div class="sub-card">
+        <details class="disc">
+          <summary><span class="disc-key">Strict guardrail — lightweight vector overlays only</span><span class="disc-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+          <div class="disc-body"><p>We must not render fully simulated, solid 3D virtual planes — they block real-world hazard awareness and increase injury risk in the hangar. Content is strictly limited to the three lightweight overlay types below.</p></div>
+        </details>
+      </div>
+      <div class="sub-card" style="margin-top:14px;">
+        <div class="point"><div class="pk">3D directional anchors</div><div class="pv">1&nbsp;mm neon-cyan lines projected onto the aircraft's physical walls to show routing paths and minimum wire-bend radii.</div></div>
+        <div class="point"><div class="pk">Dynamic callout text</div><div class="pv">Minimal, translucent pop-ups showing critical identifiers — e.g. <strong>[ID: CABLE-ENG-TR-XWB-02]</strong>.</div></div>
+        <div class="point"><div class="pk">Chromatographic visual gates</div><div class="pv">Floating 3D bounding boxes that shift from red (incomplete / dirty) to green (verified clean / correctly connected).</div></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3 class="sub-title"><span class="ix">B.</span> Step-by-step development process</h3>
+      <div class="sub-card">
+        <details class="disc">
+          <summary><span class="disc-key">Step 1 · Data ingestion &amp; spatial coordinate mapping</span><span class="disc-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+          <div class="disc-body"><p>Import the original 180&nbsp;km cable-routing CAD data into the engine (Unity / Unreal). Synchronise and lock digital coordinates onto the A350's physical structural datum points, holding spatial precision under 1&nbsp;mm.</p></div>
+        </details>
+        <details class="disc">
+          <summary><span class="disc-key">Step 2 · Lightweight mesh optimisation</span><span class="disc-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+          <div class="disc-body"><p>Convert dense 3D cable models into low-poly vector splines — critical for a steady 60–90&nbsp;FPS with zero latency, running on the headset's onboard processor with no cloud dependence.</p></div>
+        </details>
+        <details class="disc">
+          <summary><span class="disc-key">Step 3 · Training computer-vision debris models</span><span class="disc-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+          <div class="disc-body"><p>Train custom ML algorithms on thousands of macro-photographic samples of composite surfaces so they recognise metallic swarf, industrial dust, oil leaks, and misplaced fasteners in real time through the glasses' cameras.</p></div>
+        </details>
+        <details class="disc">
+          <summary><span class="disc-key">Step 4 · IoT tool-integration API</span><span class="disc-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+          <div class="disc-body"><p>Build a local Bluetooth link between headset and connected tools (smart torque wrenches). A procedural gate locks the work-instruction interface until the tool transmits a “Torque Target Achieved” signal.</p></div>
+        </details>
+      </div>
+    </div>
+
+    <div class="sub" data-screen-label="Phase · Site Map">
+      <h3 class="sub-title"><span class="ix">C.</span> Site map</h3>
+      <p class="sub-note">Two connected information architectures — the technician's on-glass flow and the operations-centre dashboard.</p>
+      <div class="artefacts">
+        <figure class="artefact artefact-light">
+          <figcaption class="artefact-cap">Technician &amp; Operations Centre</figcaption>
+          <div class="shot"><img src="assets/process/sitemap.png" alt="Site map — technician and operations centre information architecture" /></div>
+        </figure>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3 class="sub-title"><span class="ix">D.</span> Wireframe / sketch</h3>
+      <p class="sub-note">Annotated low-fidelity blueprints defining layout, hierarchy, and interaction for each AR workspace.</p>
+      <div class="artefacts">
+        <figure class="artefact artefact-light">
+          <figcaption class="artefact-cap">Spatial Blueprint</figcaption>
+          <div class="shot"><img src="assets/process/wire-spatial.png" alt="Wireframe — Live Spatial Blueprint AR view" /></div>
+        </figure>
+        <figure class="artefact artefact-light">
+          <figcaption class="artefact-cap">Object-Gate System</figcaption>
+          <div class="shot"><img src="assets/process/wire-object.png" alt="Wireframe — Object-Gate AI inspection view" /></div>
+        </figure>
+        <figure class="artefact artefact-light">
+          <figcaption class="artefact-cap">Digital Twin</figcaption>
+          <div class="shot"><img src="assets/process/wire-twin.png" alt="Wireframe — Digital Twin live view" /></div>
+        </figure>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3 class="sub-title"><span class="ix">E.</span> UI component design</h3>
+      <p class="sub-note">A shared component library and design tokens drive three consistent, production-ready interfaces.</p>
+      <div class="artefacts">
+        <figure class="artefact artefact-light">
+          <figcaption class="artefact-cap">Component design</figcaption>
+          <div class="shot"><img src="assets/process/ui-components.png" alt="UI component library and design tokens" /></div>
+        </figure>
+        <figure class="artefact">
+          <figcaption class="artefact-cap">UI — Spatial Blueprint</figcaption>
+          <div class="shot"><img src="assets/process/ui-spatial.png" alt="Final UI — Live Spatial Blueprint AR view" /></div>
+        </figure>
+        <figure class="artefact">
+          <figcaption class="artefact-cap">UI — Object-Gate System</figcaption>
+          <div class="shot"><img src="assets/process/ui-object.png" alt="Final UI — Object-Gate AI inspection view" /></div>
+        </figure>
+        <figure class="artefact">
+          <figcaption class="artefact-cap">UI — Digital Twin</figcaption>
+          <div class="shot"><img src="assets/process/ui-twin.png" alt="Final UI — Digital Twin live view" /></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PHASE I — IMPLEMENTATION ===================== -->
+  <section class="phase" data-screen-label="Phase · Implementation">
+    <div class="phase-head">
+      <span class="phase-letter">I</span>
+      <div class="phase-meta">
+        <span class="ph-k">03 — Implementation</span>
+        <h2 class="ph-name">Technical preparation &amp; the andragogical curve</h2>
+        <p class="ph-tag">Hardening the system for a real hangar and real adult learners.</p>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3 class="sub-title"><span class="ix">A.</span> Technical preparation &amp; infrastructure</h3>
+      <div class="sub-card" style="margin-bottom:14px;">
+        <div class="point"><div class="pk">Role in charge</div><div class="pv">AR On-Site Deployment Engineer — handles hardware calibration, worker profiles, localised edge-server connectivity, and floor-deployment troubleshooting.</div></div>
+        <div class="point"><div class="pk">Devices needed</div><div class="pv">Cleanroom-compliant industrial smart glasses paired with connected smart tools (Bluetooth torque wrenches and electrical continuity testers).</div></div>
+      </div>
+      <div class="sub-card">
+        <details class="disc">
+          <summary><span class="disc-key">Physical matte 2D matrix targets</span><span class="disc-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+          <div class="disc-body"><p>Temporary, non-reflective cross-hair stickers on non-metallic composite skins. They give the headset's infrared cameras stable visual anchors, neutralising titanium-rib reflections and preventing spatial drift.</p></div>
+        </details>
+        <details class="disc">
+          <summary><span class="disc-key">Localised on-premise edge computing server</span><span class="disc-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+          <div class="disc-body"><p>Hangar-level servers running a standalone 5G private network, bypassing the Faraday-cage effect of giant steel hangars that degrades standard enterprise Wi-Fi.</p></div>
+        </details>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3 class="sub-title"><span class="ix">B.</span> Andragogy &amp; Bloom's taxonomy</h3>
+      <p class="sub-note">Adult learners need contextual, self-directed upskilling that respects their existing mechanical competence.</p>
+      <div class="sub-card">
+        <details class="disc">
+          <summary><span class="disc-key">Remember &amp; Understand <span class="who">Low Bloom</span></span><span class="disc-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+          <div class="disc-body"><p>Text-free, multilingual visual icon-matching. The worker glances at a connector and the AR overlays the exact plug type it mates with.</p></div>
+        </details>
+        <details class="disc">
+          <summary><span class="disc-key">Apply &amp; Analyze <span class="who">Mid Bloom</span></span><span class="disc-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+          <div class="disc-body"><p>As cables are routed or the bay is cleaned, the AR monitors in real time. Route through the wrong frame hole and the path flashes red, prompting the worker to analyse the error before continuing.</p></div>
+        </details>
+        <details class="disc">
+          <summary><span class="disc-key">Evaluate &amp; Create <span class="who">High Bloom</span></span><span class="disc-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+          <div class="disc-body"><p>On an unmapped structural variance — say a component with a micro-millimetre alignment offset — the technician drops a persistent spatial “digital pin” over the fault, records a spatial voice note, and escalates it as an interactive 3D ticket to engineering.</p></div>
+        </details>
+        <details class="disc">
+          <summary><span class="disc-key">Andragogical scaffolding</span><span class="disc-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+          <div class="disc-body"><p>A 10-minute gamified spatial-calibration exercise onboards each user. The system tracks proficiency automatically: rookies get step-by-step guidance, while master technicians see only an unobtrusive HUD checklist that verifies tasks via computer vision.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PHASE E — EVALUATION ===================== -->
+  <section class="phase" data-screen-label="Phase · Evaluation">
+    <div class="phase-head">
+      <span class="phase-letter">E</span>
+      <div class="phase-meta">
+        <span class="ph-k">04 — Evaluation</span>
+        <h2 class="ph-name">Training, documentation &amp; monitoring</h2>
+        <p class="ph-tag">Proving competence, capturing proof, and watching the line live.</p>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3 class="sub-title"><span class="ix">A.</span> Training deployment</h3>
+      <div class="sub-card">
+        <details class="disc">
+          <summary><span class="disc-key">The “Shadow Interactive” mode</span><span class="disc-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+          <div class="disc-body"><p>Before touching a €330&nbsp;million asset, technicians train in a 1:1 physical mock-up bay. The AR overlays a “Digital Ghost” — a 50% opacity holographic recording of a master routing a wire loom. Trainees align their hands, tools, and cables to the phantom, scoring spatial accuracy before floor clearance is granted.</p></div>
+        </details>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3 class="sub-title"><span class="ix">B.</span> Live documentation</h3>
+      <div class="sub-card">
+        <details class="disc">
+          <summary><span class="disc-key">The Spatial Twin Logbook</span><span class="disc-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+          <div class="disc-body"><p>Tamper-proof visual cryptographic receipts replace paper logs and spreadsheets. Finishing a cargo-hold section, a confirmation gesture prompts the headset to snap a depth-mapped 3D image of the pristine frame, bind it to the aircraft serial, employee ID, and torque data, then lock it into the digital manufacturing ledger as unalterable compliance proof.</p></div>
+        </details>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3 class="sub-title"><span class="ix">C.</span> Monitoring system</h3>
+      <div class="sub-card">
+        <details class="disc">
+          <summary><span class="disc-key">The Hangar Control Dashboard</span><span class="disc-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+          <div class="disc-body"><p>Headsets stream real-time telemetry to a central operations dashboard. If a worker's gaze fixes on one step for an abnormally long time (high dwell-time), it flags a “Process Slowdown.” Supervisors see exactly what the technician is looking at via a live viewport and give instant audio support before an error cascades down the line.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= END ================= -->
+<section class="cd-end">
+  <h2>Research that ships to the floor.</h2>
+  <p>This is one of five immersive systems researched, designed, and validated with the people who use them every day.</p>
+  <div class="row">
+    <a class="btn btn-primary" href="index.html#work">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+      Back to all work
+    </a>
+    <a class="btn btn-ghost" href="index.html#contact">Get in touch</a>
+  </div>
+</section>
+
+<div id="tweaks-root"></div>
+
+<script src="portfolio/case-detail.js"></script>
+
+<!-- Tweaks panel (React) -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="portfolio/tweaks-panel.jsx"></script>
+<script type="text/babel" src="portfolio/case-tweaks.jsx"></script>
+<template id="__bundler_thumbnail" data-bg-color="#17181b">
+<svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg"><rect width="1200" height="800" fill="#17181b"/><rect x="320" y="190" width="560" height="340" rx="8" fill="none" stroke="#2f62e6" stroke-width="2"/><line x1="320" y1="260" x2="880" y2="260" stroke="#2f62e6" stroke-width="0.6" opacity="0.4"/><line x1="320" y1="330" x2="880" y2="330" stroke="#2f62e6" stroke-width="0.6" opacity="0.4"/><line x1="320" y1="400" x2="880" y2="400" stroke="#2f62e6" stroke-width="0.6" opacity="0.4"/><line x1="320" y1="460" x2="880" y2="460" stroke="#2f62e6" stroke-width="0.6" opacity="0.4"/><line x1="440" y1="190" x2="440" y2="530" stroke="#2f62e6" stroke-width="0.6" opacity="0.4"/><line x1="560" y1="190" x2="560" y2="530" stroke="#2f62e6" stroke-width="0.6" opacity="0.4"/><line x1="680" y1="190" x2="680" y2="530" stroke="#2f62e6" stroke-width="0.6" opacity="0.4"/><line x1="760" y1="190" x2="760" y2="530" stroke="#2f62e6" stroke-width="0.6" opacity="0.4"/><path d="M380,420 L480,350 L580,375 L680,310 L800,330" stroke="#00c8e0" stroke-width="3" fill="none" stroke-linecap="round"/><text x="600" y="580" text-anchor="middle" font-size="20" fill="#6e97f2" font-family="sans-serif">Spatial AR Inspection</text></svg>
+</template>
+</body>
+</html>
